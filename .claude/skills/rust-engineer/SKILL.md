@@ -20,6 +20,7 @@ Senior Rust engineer: idiomatic, memory-safe, zero-cost abstractions, ownership-
 - No async/tokio: the app uses `std::thread` + `Mutex`. Do not add an async runtime.
 - `clock-core` is pure: no I/O, no system clock, no threads, no `coremidi`/`tauri`. API and how to extend it: [references/deeboo-clock-core.md](references/deeboo-clock-core.md).
 - `src-tauri`: `coremidi` ports (`midi.rs`, stub off macOS), one CoreMIDI host-time µs clock, stamps kept when forwarding, lock order engine→out, send under the engine lock, commands snake_case / DTOs camelCase / event `deeboo://state`: [references/deeboo-tauri-app.md](references/deeboo-tauri-app.md).
+- No `anyhow`, proptest, mockall, criterion, insta or fuzzing; `thiserror` only where an error type is needed.
 - Dependencies must pass `cargo deny` (GPL-3.0 compatible).
 - Docs: one-line `///` on public items; doctests only where an example clarifies.
 
@@ -33,10 +34,6 @@ Senior Rust engineer: idiomatic, memory-safe, zero-cost abstractions, ownership-
 ## Reference guide (load only when relevant)
 | Topic | Reference | Load when |
 |---|---|---|
-| Ownership | [references/ownership.md](references/ownership.md) | lifetimes, borrowing, smart pointers |
-| Traits | [references/traits.md](references/traits.md) | trait design, generics, derive |
-| Errors | [references/error-handling.md](references/error-handling.md) | Result/Option, custom errors |
-| Testing | [references/testing.md](references/testing.md) | unit/integration tests, fixtures |
 | clock-core | [references/deeboo-clock-core.md](references/deeboo-clock-core.md) | changing the engine |
 | Tauri app | [references/deeboo-tauri-app.md](references/deeboo-tauri-app.md) | changing src-tauri |
 

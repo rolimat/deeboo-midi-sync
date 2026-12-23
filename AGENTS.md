@@ -47,7 +47,7 @@ just jitter --seconds 60 --connect "Deeboo Clock Sync Out"   # macOS host: measu
 ├── midi-clock-domain/      # clock bytes, transport, BPM, nudge, beat counter
 │   └── references/transport-and-nudge.md
 ├── rust-engineer/          # Rust in crates/, src-tauri/, tools/ (adapted from Jeffallan, MIT)
-│   └── references/{ownership, traits, error-handling, testing, deeboo-clock-core, deeboo-tauri-app}.md
+│   └── references/{deeboo-clock-core, deeboo-tauri-app}.md
 ├── writing-tests/          # TDD, simulated time, Vitest with mocked api
 │   └── references/{rust-simulated-time.md, ui-vitest.md}
 ├── ui-code/                # anything in ui/: views, styles, copy
@@ -63,12 +63,12 @@ just jitter --seconds 60 --connect "Deeboo Clock Sync Out"   # macOS host: measu
 - Specs are committed. Plans are never committed (`docs/superpowers/plans/` is git-ignored).
 - **Plan-only prompts** ("crea un plan para…", "create a plan for…", "diseña…"): only write the
   plan document. Do not change code, run the app or tag anything.
-- **Implement** only when explicitly asked ("implementa el plan", "ejecuta el plan").
+- **Implement** only when explicitly asked ("implementa el plan", "ejecuta el plan") or when the user approves the plan.
 
 # Git, CI and releases
 
 - Work on a feature branch and open a PR to `main`. Push straight to `main` only when the user says so.
-- After each commit: push, then watch CI without blocking. The macOS job runs only when
+- After each phase: push, then watch CI without blocking. The macOS job runs only when
   `src-tauri/`, `ui/`, `tools/`, `Cargo.lock` or workflows change; PRs always run it.
 - Release: bump the version in `src-tauri/tauri.conf.json`, `ui/package.json` and `Cargo.toml`, merge to `main`,
   then `git tag -a vX.Y.Z -m "..." && git push origin vX.Y.Z`. Ask before pushing any tag.

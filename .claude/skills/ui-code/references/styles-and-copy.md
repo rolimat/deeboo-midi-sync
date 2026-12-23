@@ -2,7 +2,8 @@
 
 ## Tokens (`:root` in `ui/src/styles.css`, from the approved mockup)
 `--bg:#1c1d24` `--card:#262833` `--border:#33364a` `--text:#eee` `--dim:#8a8da0`
-`--beat-off:#3a3d50` `--beat-on:#ff7a3d` `--beat-one:#ff3d3d` `--green:#2fb36b` `--green-dark:#1f6b43` `--red:#e5484d`.
+`--beat-off:#3a3d50` `--beat-on:#ff7a3d` `--beat-one:#ff3d3d` `--green:#2fb36b` `--green-dark:#1f6b43` `--red:#e5484d`
+`--quit-bg:#3a2226` `--quit-text:#ff8c8c` `--radius-card:12px` `--radius-panel:16px`.
 Radius 12px on cards, 16px on the panel. Popover width 340px, dark, rounded cards (spec §6).
 
 ## Component classes

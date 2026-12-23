@@ -24,12 +24,10 @@ Spec §9: [docs/superpowers/specs/2026-11-05-deeboo-midi-sync-design.md](../../.
 | `just jitter --seconds 30 [--port-name N \| --connect N]` | macOS only: run `tools/jitter-probe`; `--port-name` makes a virtual destination (direct run), `--connect` attaches to an existing source such as `Deeboo Clock Sync Out` (via-Deeboo run); see README "Measuring jitter" |
 | `just ship` | push and wait for the CI run of this exact commit |
 
-UI steps are guarded by `[ -f ui/package.json ]`, so they appear once the UI exists.
-
 ## Rules
 - Hook: lefthook pre-commit runs `just precommit`. Never `--no-verify`; fix the cause.
 - Conventional Commits (`feat(scope):`, `fix:`, `docs:`, `chore:`, ...).
-- Branch `feat/v1`, never `main`. Every task ends with commit, then `just ship`; done only when CI is green. If red: fix in a new commit and ship again.
+- Work on a feature branch, never `main`. Every task ends with a commit and every phase with `just ship` in the background (it waits for CI, so do not block on it); done only when CI is green. If red: fix in a new commit and ship again.
 - Convention, command or interface change: update the matching skill in the same commit.
 
 ## Details

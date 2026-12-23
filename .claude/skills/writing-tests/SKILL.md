@@ -18,8 +18,8 @@ Bug fix: first a test that reproduces it.
 | App glue (settings, DTO, tray frame) | unit tests in the module | pure helpers, temp dirs |
 | UI views | `ui/src/*.test.ts` | Vitest + jsdom, mocked `api` |
 
-Real MIDI is never used in automated tests; real-MIDI checks are the manual acceptance tests in
-spec §10 (macOS host).
+Only `src-tauri/src/coremidi_e2e.rs` uses real MIDI (macOS only, run with `just check-macos`; Docker
+skips it). No other automated test does. Manual acceptance tests: spec §10 (macOS host).
 
 ## Naming
 `snake_case_behaviour` that states the outcome, e.g. `clock_loss_while_playing_sends_single_stop`,
@@ -37,5 +37,5 @@ spec §10 (macOS host).
 
 ## Checklist
 - [ ] Test failed before the code existed.
-- [ ] Deterministic: no sleeps, no wall clock, no real ports.
+- [ ] Deterministic: no sleeps, no wall clock, no real ports (except `coremidi_e2e.rs`).
 - [ ] `just precommit` green.
