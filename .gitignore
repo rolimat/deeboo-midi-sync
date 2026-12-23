@@ -4,3 +4,5 @@ ui/node_modules/
 ui/dist/
 src-tauri/gen/
 docs/superpowers/plans/
+# Added by code-review-graph
+.code-review-graph/

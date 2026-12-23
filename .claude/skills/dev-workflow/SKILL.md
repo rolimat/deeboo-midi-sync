@@ -29,6 +29,7 @@ Spec §9: [docs/superpowers/specs/2026-11-05-deeboo-midi-sync-design.md](../../.
 - Conventional Commits (`feat(scope):`, `fix:`, `docs:`, `chore:`, ...).
 - Work on a feature branch, never `main`. Every task ends with a commit and every phase with `just ship` in the background (it waits for CI, so do not block on it); done only when CI is green. If red: fix in a new commit and ship again.
 - Convention, command or interface change: update the matching skill in the same commit.
+- `code-review-graph` (MCP server and hooks, needs `uvx`) is optional tooling. Its installer rewrites tracked files: afterwards remove absolute paths from `.mcp.json` and `opencode.jsonc`, and trim `AGENTS.md` back to 80 lines.
 
 ## Details
 - Image, compose, volumes, macOS steps: [references/docker-and-macos.md](references/docker-and-macos.md) (read when env or Docker issues arise).

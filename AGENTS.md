@@ -13,10 +13,8 @@ just jitter --seconds 60 --connect "Deeboo Clock Sync Out"   # macOS host: measu
 
 # TDD (mandatory)
 
-- Every behaviour change starts with a failing test: write it, run it, see it fail (red),
-  then write the minimum code to pass (green), then refactor.
-- No production code without a test that exercised it first. Bug fixes start with a test
-  that reproduces the bug.
+- Every behaviour change starts with a failing test: run it and see it fail (red), write the minimum code to pass (green), refactor.
+- No production code without a test that exercised it first. Bug fixes start with a test that reproduces the bug.
 - Where tests go and how (simulated time, mocked UI api): `writing-tests` skill.
 
 # Architecture
@@ -39,8 +37,9 @@ just jitter --seconds 60 --connect "Deeboo Clock Sync Out"   # macOS host: measu
 # Documentation
 
 - Spec (Spanish): `docs/superpowers/specs/2026-11-05-deeboo-midi-sync-design.md`
-- Detailed conventions live in skills. Use this map and read only what your task needs
-  (Claude Code loads them automatically; other agents open the `SKILL.md` first):
+- Code structure (callers, impact, tests): start with the `code-review-graph` MCP tools, then read the source before
+  changing code. If they disagree, the source wins; an empty result can mean "not indexed".
+- Detailed conventions live in skills; read only what your task needs (if not auto-loaded, open the `SKILL.md` first):
 
 ```
 .claude/skills/
@@ -52,6 +51,7 @@ just jitter --seconds 60 --connect "Deeboo Clock Sync Out"   # macOS host: measu
 │   └── references/{rust-simulated-time.md, ui-vitest.md}
 ├── ui-code/                # anything in ui/: views, styles, copy
 │   └── references/styles-and-copy.md
+├── {explore-codebase, debug-issue, refactor-safely, review-changes}/  # code-review-graph workflows
 └── dev-workflow/           # Docker vs macOS, hooks, CI, releases
     └── references/{docker-and-macos.md, ci-and-release.md}
 ```
